@@ -189,10 +189,11 @@ final class Widget extends \Elementor\Widget_Base {
         }
         $document = \Elementor\Plugin::$instance->documents->get_current();
         $document_id = $document ? $document->get_main_id() : get_the_ID();
-        $month = wp_date('Y-m');
+        $site_month = wp_date('Y-m');
+        $month = $site_month;
         if ((int) substr($month, 0, 4) < $config['min_year']) $month = $config['min_year'] . '-01';
         if ((int) substr($month, 0, 4) > $config['max_year']) $month = $config['max_year'] . '-12';
-        $payload = ['url' => admin_url('admin-ajax.php'), 'document' => $document_id, 'widget' => $this->get_id(), 'token' => Plugin::token($document_id, $this->get_id(), $config), 'month' => $month, 'min' => $config['min_year'], 'max' => $config['max_year'], 'error' => __('Unable to load that month. Please try again or reload the page.', 'calico-elementor-calendar')];
+        $payload = ['url' => admin_url('admin-ajax.php'), 'document' => $document_id, 'widget' => $this->get_id(), 'token' => Plugin::token($document_id, $this->get_id(), $config), 'month' => $month, 'siteMonth' => $site_month, 'timezone' => wp_timezone_string(), 'min' => $config['min_year'], 'max' => $config['max_year'], 'error' => __('Unable to load that month. Please try again or reload the page.', 'calico-elementor-calendar')];
         echo '<div class="ccc-calendar ccc-mobile-' . esc_attr($config['mobile']) . '" data-ccc="' . esc_attr(wp_json_encode($payload)) . '" aria-label="' . esc_attr($config['title']) . '"><div class="ccc-inner">';
         try { echo Engine::inner($config, $month); }
         catch (\Throwable $error) { echo '<p role="alert">' . esc_html__('Unable to load the calendar. Please check its feed settings.', 'calico-elementor-calendar') . '</p>'; }
