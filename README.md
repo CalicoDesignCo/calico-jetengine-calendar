@@ -10,7 +10,8 @@ A reusable Elementor calendar combining up to four WordPress custom post type fe
 - Multi-day ranges and optional overnight placement on the starting day.
 - Compatibility with Calico JetEngine Event Exclusions; the exclusion plugin is separate.
 - Per-feed taxonomy, exact-meta, and include/exclude post ID filters.
-- Month navigation, independent calendars, mobile agenda or month grid.
+- Month navigation uses the WordPress site date to choose the next occurrence. Explicit year selections stay with each widget until reload. Previous and next arrows move one month at a time. Navigation stays within the widget’s year range.
+- Independent calendars with mobile agenda or month grid.
 - Day cells, grid radius, weekday headings, separate month/year selectors, arrow controls, and mobile day heading styling.
 - GitHub-backed updates through WordPress's standard plugin update screen. No GitHub token required.
 
@@ -45,3 +46,9 @@ The code has been exercised with PHP 8.3, a standalone PHP behavior harness, jsd
 ## License
 
 GPL-2.0-or-later. See [LICENSE](LICENSE).
+
+## Changelog
+
+### 1.0.1
+
+- Open the next occurrence when visitors select a month and remember explicit year selections for each widget.

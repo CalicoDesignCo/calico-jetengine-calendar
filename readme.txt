@@ -3,7 +3,7 @@ Contributors: calico
 Tags: calendar, elementor, jetengine, events, custom post types
 Requires at least: 6.5
 Requires PHP: 8.1
-Stable tag: 1.0.0
+Stable tag: 1.0.1
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -19,7 +19,7 @@ Combine events, opening hours, specials, or other dated custom post types in one
 * Multi-day ranges, optional inclusive date-only ends, and optional overnight display on the starting day.
 * Calico JetEngine Event Exclusions compatibility using its saved per-field exclusion map.
 * Published, non-password-protected posts and listing templates only.
-* Independent month/year navigation for multiple calendar widgets on a page.
+* Month selection uses the WordPress site date to open the next occurrence. An explicit year stays selected for subsequent month choices in that widget until the page reloads. Arrows move month by month, and navigation stays within the widget’s year range.
 * Mobile agenda or month grid; Elementor styling controls for the calendar and each feed.
 * Separate Style sections for day cells, weekday headings, the grid outer border, month and year selectors, and shared/individual arrows.
 * Optional Calendar Occurrence Start/End dynamic text tags for recurrence-aware listing content.
@@ -71,6 +71,10 @@ Calendar requests use a signature bound to a saved widget and document. Changing
 Custom scripts in listing HTML are not executed through innerHTML. Enqueued assets are loaded and Elementor widget ready hooks run after navigation. Third-party listing widgets that require a specific Listing Grid wrapper or their own custom AJAX initialization may need an integration adapter. Test interactive templates on the intended site.
 
 == Changelog ==
+
+= 1.0.1 =
+
+* Added automatic year rollover for month selection and per-widget explicit year selection.
 
 = 1.0.0 =
 * First public release as Calico JetEngine Calendar, including GitHub-backed WordPress updates.
