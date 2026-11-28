@@ -37,6 +37,27 @@
         root.dispatchEvent(new CustomEvent('calico-calendar:rendered', {bubbles: true}));
     }
 
+    function siteYearAndMonth(config) {
+        const now = new Date();
+        const offset = /^([+-])(\d{2}):(\d{2})$/.exec(config.timezone);
+        if (offset) {
+            const minutes = (Number(offset[2]) * 60 + Number(offset[3])) * (offset[1] === '-' ? -1 : 1);
+            const local = new Date(now.getTime() + minutes * 60000);
+            return [local.getUTCFullYear(), local.getUTCMonth() + 1];
+        }
+        if (config.timezone) {
+            try {
+                const parts = new Intl.DateTimeFormat('en-US', {
+                    timeZone: config.timezone, year: 'numeric', month: 'numeric'
+                }).formatToParts(now);
+                return ['year', 'month'].map(type => Number(parts.find(part => part.type === type).value));
+            } catch (error) {
+                if (!(error instanceof RangeError)) throw error;
+            }
+        }
+        return (config.siteMonth || config.month).split('-').map(Number);
+    }
+
     function mount(root) {
         if (mounted.has(root)) return;
         mounted.add(root);
@@ -46,6 +67,7 @@
         const errorBox = root.querySelector('.ccc-error');
         if (!inner || !errorBox) return;
         let active = config.month;
+        let explicitYear;
         let controller;
         let serial = 0;
 
@@ -104,9 +126,17 @@
         });
         root.addEventListener('change', event => {
             if (!event.target.matches('[data-ccc-month],[data-ccc-year]')) return;
-            const month = inner.querySelector('[data-ccc-month]').value;
-            const year = inner.querySelector('[data-ccc-year]').value;
-            navigate(`${year}-${String(month).padStart(2, '0')}`, event.target.matches('[data-ccc-year]') ? '[data-ccc-year]' : '[data-ccc-month]');
+            const month = Number(inner.querySelector('[data-ccc-month]').value);
+            const yearChanged = event.target.matches('[data-ccc-year]');
+            if (yearChanged) explicitYear = Number(event.target.value);
+
+            let year = explicitYear;
+            if (year === undefined) {
+                const [siteYear, siteMonth] = siteYearAndMonth(config);
+                const upcomingYear = siteYear + Number(month < siteMonth);
+                year = Math.max(config.min, Math.min(config.max, upcomingYear));
+            }
+            navigate(`${year}-${String(month).padStart(2, '0')}`, yearChanged ? '[data-ccc-year]' : '[data-ccc-month]');
         });
     }
 
