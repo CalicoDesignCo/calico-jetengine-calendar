@@ -12,11 +12,16 @@
 }
 .ccc-calendar *, .ccc-calendar *::before, .ccc-calendar *::after { box-sizing: border-box; }
 .ccc-nav { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 16px; }
-.ccc-nav button, .ccc-nav select { font: inherit; color: var(--ccc-nav-color); background: var(--ccc-nav-bg); border: 1px solid var(--ccc-border); border-radius: 4px; padding: 8px 12px; min-height: 44px; }
+.ccc-nav button, .ccc-nav select, .ccc-pagination button { font: inherit; color: var(--ccc-nav-color); background: var(--ccc-nav-bg); border: 1px solid var(--ccc-border); border-radius: 4px; padding: 8px 12px; min-height: 44px; }
 .ccc-nav button { min-width: 44px; cursor: pointer; line-height: 1; font-size: 1.5em; }
 .ccc-nav select { max-width: 100%; }
-.ccc-nav button:disabled, .ccc-nav select:disabled { opacity: .45; cursor: default; }
-.ccc-nav :focus-visible, .ccc-calendar a:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+.ccc-nav button:disabled, .ccc-nav select:disabled, .ccc-pagination button:disabled { opacity: .45; cursor: default; }
+.ccc-nav :focus-visible, .ccc-pagination :focus-visible, .ccc-calendar a:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+.ccc-pagination { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 12px; margin-top: 16px; }
+.ccc-pagination button { display: inline-flex; align-items: center; gap: 8px; cursor: pointer; justify-self: start; }
+.ccc-pagination button:last-child { justify-self: end; }
+.ccc-pagination button [aria-hidden] { font-size: 1.5em; line-height: 1; }
+.ccc-pagination-month { color: var(--ccc-nav-color); font-weight: 600; text-align: center; }
 .ccc-selects { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 8px; }
 .ccc-grid { border: 1px solid var(--ccc-border); border-radius: 0; overflow: hidden; }
 .ccc-calendar .ccc-table { border-collapse: collapse; border-spacing: 0; table-layout: fixed; width: 100%; margin: 0; border: 0; }
@@ -40,6 +45,7 @@
 .ccc-calendar .ccc-sr-only { position: absolute !important; width: 1px !important; height: 1px !important; margin: -1px !important; padding: 0 !important; overflow: hidden !important; clip: rect(0,0,0,0) !important; white-space: nowrap !important; border: 0 !important; }
 .ccc-error[hidden] { display: none; }
 @media (max-width: 767px) {
+    .ccc-pagination { display: none; }
     .ccc-mobile-agenda .ccc-table, .ccc-mobile-agenda .ccc-table tbody, .ccc-mobile-agenda .ccc-table tr { display: block; width: 100%; }
     .ccc-mobile-agenda .ccc-table thead { display: none; }
     .ccc-mobile-agenda .ccc-table .ccc-day { display: block; width: 100%; padding: 14px; border-width: 0 0 1px; margin-bottom: var(--ccc-day-gap, 0px); }

@@ -170,14 +170,17 @@ final class Engine {
                 }
             }
         }
+        $previous_disabled = (int) $first->format('Y') === $config['min_year'] && '01' === $first->format('m');
+        $next_disabled = (int) $first->format('Y') === $config['max_year'] && '12' === $first->format('m');
+        $month_label = esc_html(wp_date('F Y', $first->getTimestamp(), $tz));
         ob_start();
-        echo '<div class="ccc-nav"><button type="button" data-ccc-step="-1" aria-label="' . esc_attr__('Previous month', 'calico-elementor-calendar') . '"' . ((int) $first->format('Y') === $config['min_year'] && '01' === $first->format('m') ? ' disabled' : '') . '>&#8249;</button>';
+        echo '<div class="ccc-nav">' . self::step_button(-1, $previous_disabled);
         echo '<div class="ccc-selects"><label><span class="ccc-sr-only">' . esc_html__('Month', 'calico-elementor-calendar') . '</span><select data-ccc-month>';
         for ($m=1; $m<=12; $m++) echo '<option value="' . $m . '"' . selected($m, (int) $first->format('n'), false) . '>' . esc_html(wp_date('F', (new \DateTimeImmutable('2000-' . $m . '-01', $tz))->getTimestamp(), $tz)) . '</option>';
         echo '</select></label><label><span class="ccc-sr-only">' . esc_html__('Year', 'calico-elementor-calendar') . '</span><select data-ccc-year>';
         for ($y=$config['min_year']; $y<=$config['max_year']; $y++) echo '<option value="' . $y . '"' . selected($y, (int) $first->format('Y'), false) . '>' . $y . '</option>';
-        echo '</select></label></div><button type="button" data-ccc-step="1" aria-label="' . esc_attr__('Next month', 'calico-elementor-calendar') . '"' . ((int) $first->format('Y') === $config['max_year'] && '12' === $first->format('m') ? ' disabled' : '') . '>&#8250;</button></div>';
-        echo '<p class="ccc-status ccc-sr-only" role="status" aria-live="polite">' . esc_html(wp_date('F Y', $first->getTimestamp(), $tz)) . '</p>';
+        echo '</select></label></div>' . self::step_button(1, $next_disabled) . '</div>';
+        echo '<p class="ccc-status ccc-sr-only" role="status" aria-live="polite">' . $month_label . '</p>';
         foreach (array_unique($notices) as $notice) echo '<p class="ccc-notice" role="status">' . esc_html($notice) . '</p>';
         echo '<div class="ccc-grid"><table class="ccc-table"><caption class="ccc-sr-only">' . esc_html($config['title'] . ' — ' . wp_date('F Y', $first->getTimestamp(), $tz)) . '</caption><thead><tr>';
         for ($d=0; $d<7; $d++) { $day = $from->modify('+' . $d . ' days'); echo '<th scope="col"><abbr title="' . esc_attr(wp_date('l', $day->getTimestamp(), $tz)) . '">' . esc_html(wp_date('D', $day->getTimestamp(), $tz)) . '</abbr></th>'; }
@@ -201,6 +204,19 @@ final class Engine {
             if (6 === $i % 7) echo '</tr>';
         }
         echo '</tbody></table></div>';
+        echo '<div class="ccc-pagination" role="group" aria-label="' . esc_attr__('Month navigation', 'calico-elementor-calendar') . '">';
+        echo self::step_button(-1, $previous_disabled, true);
+        echo '<span class="ccc-pagination-month">' . $month_label . '</span>';
+        echo self::step_button(1, $next_disabled, true) . '</div>';
         return ob_get_clean();
+    }
+
+    private static function step_button(int $step, bool $disabled, bool $show_label = false): string {
+        $previous = -1 === $step;
+        $label = $previous ? __('Previous month', 'calico-elementor-calendar') : __('Next month', 'calico-elementor-calendar');
+        $arrow = '<span aria-hidden="true">' . ($previous ? '&#8249;' : '&#8250;') . '</span>';
+        $text = $show_label ? '<span>' . esc_html($label) . '</span>' : '';
+        $content = $previous ? $arrow . $text : $text . $arrow;
+        return '<button type="button" data-ccc-step="' . $step . '" aria-label="' . esc_attr($label) . '"' . ($disabled ? ' disabled' : '') . '>' . $content . '</button>';
     }
 }
