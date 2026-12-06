@@ -79,7 +79,7 @@
             if (m) m.value = Number(month);
         }
 
-        async function navigate(month, focus) {
+        async function navigate(month, focus, alternateFocus) {
             if (!/^\d{4}-(0[1-9]|1[0-2])$/.test(month) || Number(month.slice(0, 4)) < config.min || Number(month.slice(0, 4)) > config.max) { resetSelects(); return; }
             if (month === active) return;
             controller?.abort();
@@ -87,7 +87,7 @@
             const request = ++serial;
             root.setAttribute('aria-busy', 'true');
             errorBox.hidden = true;
-            const controls = [...inner.querySelectorAll('.ccc-nav button, .ccc-nav select')];
+            const controls = [...inner.querySelectorAll('[data-ccc-step], .ccc-nav select')];
             const disabled = controls.map(el => el.disabled);
             controls.forEach(el => { el.disabled = true; });
             try {
@@ -102,7 +102,7 @@
                 initializeListings(inner);
                 if (focus) {
                     const preferred = inner.querySelector(focus);
-                    const target = preferred && !preferred.disabled ? preferred : inner.querySelector('[data-ccc-month]');
+                    const target = preferred && !preferred.disabled ? preferred : inner.querySelector(alternateFocus || '[data-ccc-month]');
                     target?.focus({preventScroll: true});
                 }
             } catch (error) {
@@ -120,9 +120,14 @@
             const button = event.target.closest('[data-ccc-step]');
             if (!button || !root.contains(button) || button.disabled) return;
             const [year, month] = active.split('-').map(Number);
-            const next = new Date(Date.UTC(year, month - 1 + Number(button.dataset.cccStep), 1));
+            const step = Number(button.dataset.cccStep);
+            const next = new Date(Date.UTC(year, month - 1 + step, 1));
             const target = `${next.getUTCFullYear()}-${String(next.getUTCMonth() + 1).padStart(2, '0')}`;
-            navigate(target, `[data-ccc-step="${button.dataset.cccStep}"]`);
+            const footer = button.closest('.ccc-pagination');
+            const group = footer ? '.ccc-pagination' : '.ccc-nav';
+            const focus = group + ' [data-ccc-step="' + step + '"]';
+            const alternate = footer ? group + ' [data-ccc-step="' + -step + '"]' : undefined;
+            navigate(target, focus, alternate);
         });
         root.addEventListener('change', event => {
             if (!event.target.matches('[data-ccc-month],[data-ccc-year]')) return;
