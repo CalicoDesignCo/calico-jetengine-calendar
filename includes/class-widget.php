@@ -104,6 +104,7 @@ final class Widget extends \Elementor\Widget_Base {
         foreach ([
             'border_color' => ['Default grid lines', '--ccc-border'],
             'nav_background' => ['Navigation background', '--ccc-nav-bg'], 'nav_color' => ['Navigation text', '--ccc-nav-color'],
+            'pagination_month_color' => ['Pagination Month Color', '--ccc-pagination-month-color'],
         ] as $key => $style) $this->control($key, __($style[0], 'calico-elementor-calendar'), $cm::COLOR, ['selectors' => ['{{WRAPPER}} .ccc-calendar' => $style[1] . ': {{VALUE}};']]);
         $this->add_responsive_control('item_gap', ['label' => __('Entry spacing', 'calico-elementor-calendar'), 'type' => $cm::SLIDER, 'size_units' => ['px'], 'range' => ['px' => ['min' => 0, 'max' => 80]], 'selectors' => ['{{WRAPPER}} .ccc-calendar' => '--ccc-gap: {{SIZE}}{{UNIT}};']]);
         $this->add_group_control(\Elementor\Group_Control_Typography::get_type(), ['name' => 'navigation_typography', 'label' => __('Navigation typography', 'calico-elementor-calendar'), 'selector' => '{{WRAPPER}} .ccc-nav']);

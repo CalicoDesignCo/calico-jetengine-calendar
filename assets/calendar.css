@@ -21,7 +21,7 @@
 .ccc-pagination button { display: inline-flex; align-items: center; gap: 8px; cursor: pointer; justify-self: start; }
 .ccc-pagination button:last-child { justify-self: end; }
 .ccc-pagination button [aria-hidden] { font-size: 1.5em; line-height: 1; }
-.ccc-pagination-month { color: var(--ccc-nav-color); font-weight: 600; text-align: center; }
+.ccc-pagination-month { color: var(--ccc-pagination-month-color, var(--ccc-nav-color)); font-weight: 600; text-align: center; }
 .ccc-selects { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 8px; }
 .ccc-grid { border: 1px solid var(--ccc-border); border-radius: 0; overflow: hidden; }
 .ccc-calendar .ccc-table { border-collapse: collapse; border-spacing: 0; table-layout: fixed; width: 100%; margin: 0; border: 0; }
