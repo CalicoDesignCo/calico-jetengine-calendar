@@ -50,6 +50,12 @@ GPL-2.0-or-later. See [LICENSE](LICENSE).
 
 ## Changelog
 
+### 1.2.0
+
+On Regular Hours (regular-hours), create a one-time JetEngine Advanced Date (date), enter hours or Closed in hours, check Override regular hours for this date and publish. This replaces recurring hours for the local opening date within the same feed. Events and other one-time posts stay visible. Uncheck or unpublish to restore any scheduled hours. No calendar template changes are needed.
+
+Pagination Month Color controls the desktop footer label independently. Existing calendars inherit Navigation text until customized.
+
 ### 1.1.0
 
 - Added desktop previous and next month buttons below the calendar grid.

@@ -3,7 +3,7 @@ Contributors: calico
 Tags: calendar, elementor, jetengine, events, custom post types
 Requires at least: 6.5
 Requires PHP: 8.1
-Stable tag: 1.1.0
+Stable tag: 1.2.0
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -72,6 +72,12 @@ Calendar requests use a signature bound to a saved widget and document. Changing
 Custom scripts in listing HTML are not executed through innerHTML. Enqueued assets are loaded and Elementor widget ready hooks run after navigation. Third-party listing widgets that require a specific Listing Grid wrapper or their own custom AJAX initialization may need an integration adapter. Test interactive templates on the intended site.
 
 == Changelog ==
+
+= 1.2.0 =
+
+On Regular Hours (regular-hours), create a one-time JetEngine Advanced Date (date), enter hours or Closed in hours, check Override regular hours for this date and publish. This replaces recurring hours for the local opening date within the same feed. Events and other one-time posts stay visible. Uncheck or unpublish to restore any scheduled hours. No calendar template changes are needed.
+
+Pagination Month Color controls the desktop footer label independently. Existing calendars inherit Navigation text until customized.
 
 = 1.1.0 =
 
