@@ -154,9 +154,9 @@ final class Engine {
             // Revalidate status after a cache hit; cached IDs must never expose newly private posts.
             $posts = get_posts(['post_type' => $feed['post_type'], 'post__in' => $ids, 'post_status' => 'publish', 'has_password' => false, 'posts_per_page' => count($ids), 'orderby' => 'post__in', 'suppress_filters' => false]);
             update_meta_cache('post', wp_list_pluck($posts, 'ID'));
+            $overrides = Hours::overrides($posts, $feed, $from, $until);
             foreach ($posts as $item) {
-                $map = get_post_meta($item->ID, '_calico_jetengine_exclusions', true);
-                $excluded = is_array($map) && isset($map[$feed['start_key']]) && is_array($map[$feed['start_key']]) ? $map[$feed['start_key']] : [];
+                $excluded = Hours::exclusions($item->ID, $feed['start_key'], $overrides);
                 $occurrences = Dates::occurrences(get_post_meta($item->ID, $feed['start_key'], false), $feed['end_key'] ? get_post_meta($item->ID, $feed['end_key'], false) : [], $feed, $from, $until, $excluded);
                 foreach ($occurrences as $occurrence) {
                     if ($config['hide_past'] && $occurrence['end']->format('Y-m-d') < $now->format('Y-m-d')) continue;
