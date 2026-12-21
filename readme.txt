@@ -3,7 +3,7 @@ Contributors: calico
 Tags: calendar, elementor, jetengine, events, custom post types
 Requires at least: 6.5
 Requires PHP: 8.1
-Stable tag: 1.2.0
+Stable tag: 1.3.0
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -59,6 +59,10 @@ The widget reads saved occurrence rows. It does not generate recurring dates fro
 
 Normal JetEngine Dynamic Fields retain their usual behavior, including returning the first value of a repeated meta key. Use the optional Calico Calendar Occurrence Start/End dynamic text tags where available if a listing needs the occurrence currently being rendered.
 
+== Event date ranges and archive ==
+
+Event templates can use calico_calendar_event_start and calico_calendar_event_end as read-only Dynamic Field meta sources for the first and last calendar days on the events post type. Use the Format date callback. The end date is blank for single-day events. Older events can still use their saved legacy dates. For a past-events Listing Grid, order by the calico_calendar_archive_end meta key and remove the separate legacy date filter. The plugin applies the archive cutoff and descending sort only to that marked events query. Existing Lark field and query aliases continue to work.
+
 == Scope and limits ==
 
 Feeds read standard WordPress posts and postmeta. JetEngine Custom Content Types (CCT), custom tables/custom meta storage, remote APIs, and Query Builder custom queries are not sources in this version. They require adapters. Listing templates should use the Posts source and match their feed's CPT.
@@ -72,6 +76,10 @@ Calendar requests use a signature bound to a saved widget and document. Changing
 Custom scripts in listing HTML are not executed through innerHTML. Enqueued assets are loaded and Elementor widget ready hooks run after navigation. Third-party listing widgets that require a specific Listing Grid wrapper or their own custom AJAX initialization may need an integration adapter. Test interactive templates on the intended site.
 
 == Changelog ==
+
+= 1.3.0 =
+
+* Added optional Advanced Date display ranges and a legacy-compatible past-events query.
 
 = 1.2.0 =
 

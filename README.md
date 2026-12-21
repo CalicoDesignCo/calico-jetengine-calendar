@@ -36,6 +36,10 @@ Each feed defaults to 200 matching posts per visible 42-day window, adjustable t
 
 See [readme.txt](readme.txt) for date mapping, scope, limits, styling, and recovery details. JetEngine Custom Content Types, custom database storage, remote feeds, and Query Builder queries require adapters and are not supported sources in this release.
 
+## Event date ranges and archive
+
+Event templates can use calico_calendar_event_start and calico_calendar_event_end as read-only Dynamic Field meta sources for the first and last calendar days on the events post type. Use the Format date callback. The end date is blank for single-day events. Older events can still use their saved legacy dates. For a past-events Listing Grid, order by the calico_calendar_archive_end meta key and remove the separate legacy date filter. The plugin applies the archive cutoff and descending sort only to that marked events query. Existing Lark field and query aliases continue to work.
+
 ## Updates
 
 Future stable releases are checked through the public GitHub Releases API and offered in WordPress. Use Dashboard > Updates > Check again to refresh. Automatic updates stay under the administrator's control. Drafts, prereleases, missing assets and downgrades are not offered. GitHub outages leave the installed calendar usable.
@@ -49,6 +53,10 @@ The code has been exercised with PHP 8.3, a standalone PHP behavior harness, jsd
 GPL-2.0-or-later. See [LICENSE](LICENSE).
 
 ## Changelog
+
+### 1.3.0
+
+- Added optional Advanced Date display ranges and a legacy-compatible past-events query.
 
 ### 1.2.0
 
